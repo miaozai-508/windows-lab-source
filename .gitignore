@@ -16,6 +16,10 @@
 *.ppm
 *.ico
 
+# 辅助小 ISO 例外（<100MB，可上传）
+!iso/virtio-win.iso
+!iso/answer.iso
+
 # 固件与缓存
 *.fd
 *.pyc
