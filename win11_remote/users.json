@@ -1,0 +1,71 @@
+{
+  "win11": {
+    "pw": "<redacted-sha256>",
+    "role": "admin",
+    "created": 1795831399,
+    "last": 1795860910,
+    "logins": 17,
+    "ver": "win11"
+  },
+  "win10": {
+    "pw": "<redacted-sha256>",
+    "role": "system",
+    "created": 1795831399,
+    "last": 0,
+    "logins": 0,
+    "ver": "win10"
+  },
+  "win8.1": {
+    "pw": "<redacted-sha256>",
+    "role": "system",
+    "created": 1795831399,
+    "last": 0,
+    "logins": 0,
+    "ver": "win81"
+  },
+  "win8": {
+    "pw": "<redacted-sha256>",
+    "role": "system",
+    "created": 1795831399,
+    "last": 0,
+    "logins": 0,
+    "ver": "win8"
+  },
+  "win7": {
+    "pw": "<redacted-sha256>",
+    "role": "system",
+    "created": 1795831399,
+    "last": 1795831408,
+    "logins": 1,
+    "ver": "win7"
+  },
+  "winxp": {
+    "pw": "<redacted-sha256>",
+    "role": "system",
+    "created": 1795831399,
+    "last": 1795858580,
+    "logins": 1,
+    "ver": "winxp"
+  },
+  "tester": {
+    "pw": "<redacted-sha256>",
+    "role": "guest",
+    "created": 1795831408,
+    "last": 1795831408,
+    "logins": 1
+  },
+  "demo2026": {
+    "pw": "<redacted-sha256>",
+    "role": "guest",
+    "created": 1795831629,
+    "last": 1795831629,
+    "logins": 1
+  },
+  "winfow": {
+    "pw": "<redacted-sha256>",
+    "role": "guest",
+    "created": 1795832695,
+    "last": 1795832695,
+    "logins": 1
+  }
+}

@@ -1,0 +1,58 @@
+============================================================
+ Win11 安装包盘 (INSTALLERS) — 使用说明
+============================================================
+
+【盘符】本盘在系统中通常显示为 INSTALLERS (F:)，若被系统改成别的
+        盘符也不影响，脚本会自动探测。
+
+【目录结构】
+  apps\      常用软件安装包
+               ne.exe        网易云音乐（已安装）
+               kugou.exe     酷狗音乐
+               douyin.exe    抖音
+               7z2409-x64.exe / chrome_installer.exe
+               FirefoxSetup.exe / EdgeSetup.exe / VSCode / VLC /
+               Notepad++ / PowerToys / OBS / SumatraPDF ...
+  runtime\   运行环境与运行库
+               vc_redist.x64.exe / vc_redist.x86.exe   VC++ 运行库
+               directx_Jun2010_redist.exe             DirectX
+               nt48-*.exe                              .NET 4.8 离线包
+  drivers\   驱动
+               virtio-win.iso   VirtIO 驱动（含 QEMU Guest Agent）
+  win\       Windows 系统安装介质
+               MediaCreationTool-Win10.exe   官方媒体创建工具
+               Windows11InstallationAssistant.exe  Win11 安装助手
+  ISO\       官方 Windows ISO 下载后放这里（大文件建议放 C:\ISO）
+  scripts\   自动化脚本
+               SignIn-Microsoft.ps1   ★ 微软账户自动登录脚本
+               登录微软账号.bat        ★ 双击即可登录微软账户
+               下载WindowsISO.ps1      自动获取微软官方 ISO 直链并下载
+               一键安装全部.bat        批量静默安装本盘所有软件
+               开机自启部署.bat        部署开机自启项
+               go.bat                  一键部署（安装+自启+代理）
+
+【常用操作】
+  1. 登录微软账户
+     右键「登录微软账号.bat」→ 以管理员身份运行
+     或：powershell -ExecutionPolicy Bypass -File F:\scripts\SignIn-Microsoft.ps1
+     脚本会：打开 Edge 登录页 → 自动填写邮箱 → 自动填写密码 → 自动提交
+     遇到邮箱/短信/Authenticator 验证会停下等你手动完成，随后自动判定结果。
+     日志：%TEMP%\signin-ms.log
+
+  2. 下载微软官方 Windows ISO
+     右键「下载WindowsISO.ps1」→ 使用 PowerShell 运行
+     默认保存到 C:\ISO（Win11 简体中文 x64 / Win10 简体中文 x64）
+
+  3. 批量安装
+     双击「一键安装全部.bat」，静默安装 apps\ 下的全部软件。
+
+  4. 开机自启
+     双击「开机自启部署.bat」：写入 HKCU Run 项
+       MSAgent        远程命令代理（开机常驻）
+       MSSignIn       预热 Edge 登录页
+       NetEaseCloudMusic  网易云音乐开机自启
+
+【说明】
+  · 本盘为 FAT32 格式，单文件上限 4GB（微软 ISO 请放 C:\ISO）
+  · 每次重装/换盘后，把脚本放回本盘即可复用
+============================================================

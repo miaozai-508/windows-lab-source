@@ -1,0 +1,221 @@
+# -*- coding: utf-8 -*-
+"""各版本 Windows 介绍内容（登录非 win11 账户后展示）"""
+
+SYSTEMS = {
+    "win11": {
+        "name": "Windows 11",
+        "codename": "Sun Valley",
+        "release": "2021 年 10 月 5 日",
+        "kernel": "Windows NT 10.0",
+        "build": "22000（正式版起点）",
+        "support": "主流支持已于 2025-10-14 结束，企业/教育版延至 2026-10-13",
+        "accent": "linear-gradient(135deg,#0a5cff 0%,#25c2ff 55%,#7ef0d4 100%)",
+        "badge": "本机运行中",
+        "desc": "微软时隔六年的大版本重做，设计语言从 Metro 转向 Fluent 2。开始菜单与任务栏整体居中，全系统圆角化，加入 Mica 材质与窗口贴靠布局（Snap Layouts）。也是首次强制要求 TPM 2.0 与 UEFI 安全启动的消费级 Windows。",
+        "points": [
+            ("界面", "居中任务栏、圆角窗口、Mica 半透明材质、新的图标体系"),
+            ("生产力", "Snap Layouts 贴靠布局、虚拟桌面增强、Widgets 小组件面板"),
+            ("游戏", "DirectStorage、Auto HDR、Xbox Game Pass 深度整合"),
+            ("兼容", "Android 应用（经 Amazon Appstore，后续已收缩）、WSLg 图形化 Linux"),
+            ("硬件门槛", "需要 TPM 2.0、UEFI 安全启动、8 代酷睿及以上"),
+        ],
+        "timeline": ["2021.06 发布会", "2021.10 正式发布", "2022.09 22H2", "2023.10 23H2", "2024.10 24H2", "2025.10 25H2"],
+    },
+    "win10": {
+        "name": "Windows 10",
+        "codename": "Threshold / Redstone",
+        "release": "2015 年 7 月 29 日",
+        "kernel": "Windows NT 10.0",
+        "build": "10240（1507）至 19045（22H2）",
+        "support": "2025 年 10 月 14 日终止支持（ESU 可延至 2028）",
+        "accent": "linear-gradient(135deg,#0078d7 0%,#00b4f0 60%,#66e0ff 100%)",
+        "badge": "史上装机量最大",
+        "desc": "微软最后一次「一个 Windows 通吃所有设备」的尝试，覆盖 PC、平板、手机、Xbox、HoloLens。开始菜单回归（融合 Win7 列表与 Win8 磁贴），引入 UWP 应用模型、Cortana 语音助手、Edge（EdgeHTML）浏览器，并以「Windows 即服务」模式改为持续滚动更新。",
+        "points": [
+            ("界面", "开始菜单回归 + 动态磁贴、虚拟桌面、行动中心"),
+            ("模型", "UWP 通用应用、Windows 即服务（WaaS）滚动更新"),
+            ("安全", "Windows Hello 生物识别、Device Guard、Credential Guard"),
+            ("浏览器", "Edge 首发（EdgeHTML），2019 年转为 Chromium 内核"),
+            ("影响", "免费升级一年，全球装机量一度超 13 亿台"),
+        ],
+        "timeline": ["2015.07 1507", "2016.08 1607 周年更新", "2017.04 创意者更新", "2019.05 1903", "2021.10 21H2", "2022.10 22H2 终版"],
+    },
+    "win81": {
+        "name": "Windows 8.1",
+        "codename": "Blue",
+        "release": "2013 年 10 月 17 日",
+        "kernel": "Windows NT 6.3",
+        "build": "9600",
+        "support": "2023 年 1 月 10 日终止支持",
+        "accent": "linear-gradient(135deg,#00a4ef 0%,#2ec4b6 55%,#9be7c4 100%)",
+        "badge": "开始按钮回归",
+        "desc": "对 Windows 8 的紧急修正版。恢复了左下角开始按钮（但点击进入磁贴界面而非传统菜单），允许开机直接进入桌面，磁贴尺寸可自由组合，并首次带来 8 英寸小尺寸平板适配与 SkyDrive 深度整合。被认为是「在触屏与键鼠之间找平衡」的一代。",
+        "points": [
+            ("界面", "开始按钮回归、可自定义磁贴尺寸、开机直达桌面"),
+            ("搜索", "Smart Search 聚合本地与必应结果"),
+            ("云", "SkyDrive（OneDrive 前身）文件占位符同步"),
+            ("设备", "支持 8 英寸小尺寸平板、Miracast 无线投屏"),
+            ("结局", "仍是过渡形态，两年后被 Windows 10 取代"),
+        ],
+        "timeline": ["2013.06 预览版", "2013.10 正式发布", "2014.04 Update 1", "2023.01 终止支持"],
+    },
+    "win8": {
+        "name": "Windows 8",
+        "codename": "Windows 8",
+        "release": "2012 年 10 月 26 日",
+        "kernel": "Windows NT 6.2",
+        "build": "9200",
+        "support": "2016 年 1 月 12 日终止支持",
+        "accent": "linear-gradient(135deg,#e81123 0%,#ff6a3d 55%,#ffb347 100%)",
+        "badge": "最具争议",
+        "desc": "为触控而生的激进重构。以 Metro（后称 Modern UI）磁贴开始屏幕取代传统开始菜单，取消开始按钮，引入 Charms 边栏、全屏应用、Windows Store 与 ARM 版 Windows RT。桌面用户的学习成本骤增，成为微软历史上口碑分化最严重的一代。",
+        "points": [
+            ("界面", "Metro 磁贴开始屏幕、Charms 边栏、无开始按钮"),
+            ("交互", "四角热区手势、语义缩放、分屏贴靠"),
+            ("生态", "Windows Store 应用商店、WinRT 运行时、Windows RT"),
+            ("性能", "开机与休眠恢复速度显著提升，原生 USB 3.0 支持"),
+            ("教训", "触控优先的设计与键鼠用户习惯严重冲突"),
+        ],
+        "timeline": ["2011.09 开发者预览", "2012.02 消费者预览", "2012.10 正式发布", "2016.01 终止支持"],
+    },
+    "win7": {
+        "name": "Windows 7",
+        "codename": "Vienna / Blackcomb",
+        "release": "2009 年 10 月 22 日",
+        "kernel": "Windows NT 6.1",
+        "build": "7600 / 7601（SP1）",
+        "support": "2020 年 1 月 14 日终止支持（ESU 延至 2023）",
+        "accent": "linear-gradient(135deg,#0b3d91 0%,#2f7fd1 55%,#8fd3ff 100%)",
+        "badge": "一代经典",
+        "desc": "Vista 的彻底打磨版。保留 Aero Glass 毛玻璃视觉，但大幅降低资源占用，在当年低配硬件上依然流畅。超级任务栏（Superbar）把窗口按钮与跳转列表合二为一，引入库（Libraries）、Aero Snap/Peek/Shake 手势，成为许多人心中「最好用的 Windows」。",
+        "points": [
+            ("界面", "Aero Glass 毛玻璃、超级任务栏、跳转列表、库"),
+            ("交互", "Aero Snap 拖拽分屏、Aero Peek 预览、Aero Shake"),
+            ("稳定", "基于 Vista 内核重构，兼容性与驱动生态成熟"),
+            ("寿命", "服役超十年，停更后仍有大量设备在用"),
+            ("遗产", "任务栏交互范式被后续所有版本继承"),
+        ],
+        "timeline": ["2009.01 Beta", "2009.07 RTM", "2009.10 正式发布", "2011.02 SP1", "2020.01 终止支持"],
+    },
+    "winxp": {
+        "name": "Windows XP",
+        "codename": "Whistler",
+        "release": "2001 年 10 月 25 日",
+        "kernel": "Windows NT 5.1",
+        "build": "2600 / 3790（x64）",
+        "support": "2014 年 4 月 8 日终止支持",
+        "accent": "linear-gradient(135deg,#1d6b2f 0%,#4aa96c 45%,#8fd14f 100%)",
+        "badge": "服役 12 年",
+        "desc": "NT 内核首次进入消费市场，彻底告别 9x 时代的蓝屏记忆。Luna 蓝色主题、绿色开始按钮、Bliss 蓝天白云壁纸成为一代人的视觉记忆。它是第一个真正意义上「开机就能上网、插上 U 盘就能用」的 Windows，也是服役时间最长的版本之一。",
+        "points": [
+            ("视觉", "Luna 蓝色主题、绿色开始按钮、Bliss 壁纸"),
+            ("内核", "NT 5.1，稳定性与多用户能力大幅优于 9x"),
+            ("易用", "即插即用、远程桌面、快速用户切换、ClearType"),
+            ("版本", "家庭版 / 专业版 / 媒体中心版 / Tablet PC 版 / x64 版"),
+            ("记录", "2014 年停更时全球仍有约 25% 的 PC 在运行"),
+        ],
+        "timeline": ["2001.02 Beta 2", "2001.08 RTM", "2001.10 正式发布", "2008.04 SP3", "2014.04 终止支持"],
+    },
+}
+
+ALIASES = {
+    "win11": "win11", "windows11": "win11", "windows 11": "win11",
+    "win10": "win10", "windows10": "win10", "windows 10": "win10",
+    "win8.1": "win81", "win81": "win81", "windows8.1": "win81",
+    "win8": "win8", "windows8": "win8", "windows 8": "win8",
+    "win7": "win7", "windows7": "win7", "windows 7": "win7",
+    "winxp": "winxp", "xp": "winxp", "windowsxp": "winxp", "windows xp": "winxp",
+}
+
+
+def resolve(name: str) -> str | None:
+    return ALIASES.get((name or "").strip().lower())
+
+
+# ------------------------------ Windows 原生应用 ------------------------------
+
+NATIVE_GROUPS = [
+    {
+        "title": "系统管理与维护",
+        "accent": "linear-gradient(135deg,#1b3b6f,#2d6fb8)",
+        "items": [
+            ("文件资源管理器", "explorer.exe", "Windows 核心文件管理组件"),
+            ("控制面板", "control.exe", "传统系统设置入口"),
+            ("设置", "ms-settings:", "现代系统配置中心"),
+            ("任务管理器", "taskmgr.exe", "进程/性能/启动项/服务"),
+            ("设备管理器", "devmgmt.msc", "硬件设备与驱动程序"),
+            ("磁盘管理", "diskmgmt.msc", "分区、格式化、挂载磁盘"),
+            ("服务", "services.msc", "后台系统服务管理"),
+            ("注册表编辑器", "regedit.exe", "注册表数据库查看与编辑"),
+            ("本地组策略", "gpedit.msc", "集中配置系统与安全策略"),
+            ("事件查看器", "eventvwr.msc", "系统/安全/应用日志"),
+            ("性能监视器", "perfmon.exe", "性能与计数器"),
+            ("资源监视器", "resmon.exe", "进程级 CPU/内存/磁盘/网络"),
+            ("PowerShell", "powershell.exe", "脚本化系统管理"),
+            ("命令提示符", "cmd.exe", "原生命令行宿主"),
+        ],
+    },
+    {
+        "title": "网络与通信",
+        "accent": "linear-gradient(135deg,#0f4c5c,#1aa6a0)",
+        "items": [
+            ("Microsoft Edge", "msedge.exe", "现代原生浏览器（Chromium 内核）"),
+            ("远程桌面连接", "mstsc.exe", "原生 RDP 客户端"),
+            ("网络和共享中心", "control ncpa.cpl", "网络连接、Wi-Fi、VPN、代理"),
+            ("Windows 防火墙", "control firewall.cpl", "主机级流量过滤与访问控制"),
+            ("邮件和日历", "outlookmail:", "UWP 原生邮件客户端"),
+        ],
+    },
+    {
+        "title": "多媒体与娱乐",
+        "accent": "linear-gradient(135deg,#6a2c70,#c2417f)",
+        "items": [
+            ("Windows Media Player", "wmplayer.exe", "经典 Win32 音视频播放"),
+            ("照片", "microsoft.windows.photos:", "UWP 图片浏览与编辑"),
+            ("电影和电视", "microsoft.zunevideo:", "现代媒体播放应用"),
+            ("录音机", "microsoft.windows.soundrecorder:", "UWP 音频录制"),
+            ("画图", "mspaint.exe", "经典位图编辑"),
+            ("3D 画图", "microsoft.mspaint3d:", "三维模型查看（已停更）"),
+            ("相机", "microsoft.windows.camera:", "UWP 摄像头采集"),
+        ],
+    },
+    {
+        "title": "办公与生产力内置组件",
+        "accent": "linear-gradient(135deg,#1e5a3a,#3f9a63)",
+        "items": [
+            ("写字板", "write.exe", "RTF 轻量文字处理"),
+            ("记事本", "notepad.exe", "Windows 11 现代原生记事本"),
+            ("计算器", "calc.exe", "标准/科学/程序员/单位换算"),
+            ("便笺", "microsoft.msstickynotes:", "UWP 电子便签"),
+            ("剪贴板历史", "Win+V", "系统级剪贴板管理"),
+            ("截图工具", "snippingtool.exe", "屏幕截取与标注"),
+            ("讲述人", "narrator.exe", "屏幕朗读辅助功能"),
+            ("放大镜", "magnify.exe", "屏幕放大辅助功能"),
+            ("屏幕键盘", "osk.exe", "触摸/无键盘环境输入"),
+        ],
+    },
+    {
+        "title": "安全与维护",
+        "accent": "linear-gradient(135deg,#7a2323,#d1584f)",
+        "items": [
+            ("Windows 安全中心", "windowsdefender:", "统一管理病毒与威胁防护"),
+            ("Microsoft Defender", "ms-settings:privacy", "内置防病毒与云保护"),
+            ("Windows 更新", "ms-settings:windowsupdate", "系统更新与补丁管理"),
+            ("系统还原", "control sysdm.cpl", "回滚系统状态"),
+            ("BitLocker", "control /name Microsoft.BitLocker", "卷级磁盘加密（专业版+）"),
+        ],
+    },
+]
+
+NATIVE_THIRD = [
+    ("办公套件", "Microsoft Office / WPS Office", "原生渲染与排版引擎，深度集成文件系统与打印子系统"),
+    ("PDF 阅读", "Adobe Acrobat Reader DC / Foxit Reader", "轻量原生 PDF 客户端"),
+    ("图像处理", "Paint.NET / GIMP / Photoshop", "GDI、Direct2D 与显卡加速接口直连"),
+    ("开发工具", "Visual Studio / VS Code / Notepad++", "Win32/WPF 调试、扩展宿主与原生插件"),
+    ("浏览器", "Chrome / Firefox / Edge", "以原生 Windows 二进制交付，调用 DWrite 与系统网络栈"),
+    ("影音播放", "PotPlayer / VLC / MPC", "DirectSound / Direct3D 硬件加速解码"),
+    ("系统工具", "CCleaner / Process Explorer / Defraggler", "清理、磁盘整理与进程分析原生工具"),
+    ("虚拟化", "VMware Workstation / VirtualBox", "直接调用 Windows 虚拟化与驱动模型"),
+    ("会议通讯", "腾讯会议 / 钉钉 / Teams / Zoom", "桌面客户端均为独立原生进程"),
+    ("输入法与安全", "搜狗输入法 / 火绒 / 360", "以内核驱动与原生服务接入系统安全体系"),
+]

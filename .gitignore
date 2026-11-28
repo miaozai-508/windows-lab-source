@@ -1,0 +1,23 @@
+# 虚拟机磁盘镜像 / 光盘 / 数据盘
+*.qcow2
+*.img
+*.iso
+*.gho
+*.raw
+*.bad
+
+# 安装包与压缩包
+*.exe
+*.zip
+*.7z
+
+# 截图与图形资源
+*.png
+*.ppm
+*.ico
+
+# 固件与缓存
+*.fd
+*.pyc
+__pycache__/
+*.log
